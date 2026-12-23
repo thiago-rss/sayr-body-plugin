@@ -1,0 +1,66 @@
+name: Build & Release macOS (AU / VST3 / Standalone)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Ninja
+        run: brew install ninja
+
+      - name: Clone JUCE 8.0.6
+        run: git clone --depth 1 --branch 8.0.6 https://github.com/juce-framework/JUCE.git third_party/JUCE
+
+      - name: Configure CMake
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build Standalone, AU, VST3
+        run: cmake --build build --config Release --target SayrBody_Standalone SayrBody_AU SayrBody_VST3 -j 4
+
+      - name: Ad-hoc codesign & verify
+        run: |
+          codesign --force --deep --sign - "build/SayrBody_artefacts/Release/Standalone/Sayr Body.app"
+          codesign --force --deep --sign - "build/SayrBody_artefacts/Release/AU/Sayr Body.component"
+          codesign --force --deep --sign - "build/SayrBody_artefacts/Release/VST3/Sayr Body.vst3"
+          codesign --verify --deep --strict "build/SayrBody_artefacts/Release/Standalone/Sayr Body.app"
+          codesign --verify --deep --strict "build/SayrBody_artefacts/Release/AU/Sayr Body.component"
+          codesign --verify --deep --strict "build/SayrBody_artefacts/Release/VST3/Sayr Body.vst3"
+
+      - name: Package Release ZIP
+        run: |
+          VERSION="${GITHUB_REF_NAME:-v1.0.0}"
+          STAGE="dist/Sayr-Body-${VERSION}-macOS-arm64"
+          mkdir -p "$STAGE"
+          cp -R "build/SayrBody_artefacts/Release/Standalone/Sayr Body.app" "$STAGE/"
+          cp -R "build/SayrBody_artefacts/Release/AU/Sayr Body.component" "$STAGE/"
+          cp -R "build/SayrBody_artefacts/Release/VST3/Sayr Body.vst3" "$STAGE/"
+          cp scripts/install-macos.command "$STAGE/Instalar-Sayr-Body.command"
+          chmod +x "$STAGE/Instalar-Sayr-Body.command"
+          cp README.md "$STAGE/LEIA-ME.md"
+          (cd dist && zip -r -y "Sayr-Body-${VERSION}-macOS-arm64.zip" "Sayr-Body-${VERSION}-macOS-arm64")
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sayr-Body-macOS-arm64
+          path: dist/*.zip
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true

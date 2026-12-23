@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-paper="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sayr Body — Ressonador Acústico Orgânico</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atelier-shell">
+    <!-- TOP BAR -->
+    <header class="atelier-header">
+      <div class="brand-group">
+        <div class="brand-seal" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.55" />
+            <path d="M18 6.5 C24.5 9.2, 28.5 16.5, 25.2 23.2 C22.4 28.8, 13.8 29.4, 10.6 23.5 C7.5 17.8, 11.4 9.5, 18 6.5 Z" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="18" cy="18" r="3.2" fill="currentColor" fill-opacity="0.85" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-kicker">SAYR AUDIO LABS · ESCULTOR MODAL 3D</span>
+          <h1 class="brand-title">Sayr Body</h1>
+        </div>
+        <span id="status-pill" class="status-pill">Pronto · Clique na escultura para ouvir</span>
+      </div>
+
+      <div class="header-actions">
+        <div class="vu-pair" title="Nível de Entrada e Saída">
+          <div class="vu-row"><span>IN</span><div class="vu-track"><div id="vu-in" class="vu-bar"></div></div></div>
+          <div class="vu-row"><span>OUT</span><div class="vu-track"><div id="vu-out" class="vu-bar"></div></div></div>
+        </div>
+
+        <select id="sel-preset" class="atelier-select" aria-label="Presets de fábrica"></select>
+
+        <button id="btn-freeze" type="button" class="pill-btn">Congelar</button>
+        <button id="btn-bypass" type="button" class="pill-btn">Bypass</button>
+        <button id="btn-paper" type="button" class="pill-btn" title="Alternar entre Papel Escuro e Papel de Algodão Claro">Papel Claro</button>
+        <button id="btn-export" type="button" class="pill-btn accent">Exportar IR</button>
+      </div>
+    </header>
+
+    <!-- MAIN 3-COLUMN ATELIER STAGE -->
+    <main class="atelier-stage">
+      <!-- LEFT RAIL: SHAPE, MATERIAL, EXCITER, TUNING -->
+      <aside class="rail">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">TOPOLOGIA 3D</span>
+              <h2>Forma &amp; Quimera</h2>
+            </div>
+            <button id="btn-transmute" type="button" class="mini-btn accent-subtle">Transmutar</button>
+          </div>
+          <div id="geom-group" class="chip-grid-2">
+            <button type="button" class="chip geom-chip is-active" data-geom="0">
+              <svg class="chip-ico" viewBox="0 0 18 18" fill="none"><polygon points="9,2 15.5,5.8 15.5,12.2 9,16 2.5,12.2 2.5,5.8" stroke="currentColor" stroke-width="1.3"/><circle cx="9" cy="9" r="2.2" stroke="currentColor" stroke-width="1.1"/></svg>
+              <span>Câmara</span>
+            </button>
+            <button type="button" class="chip geom-chip" data-geom="1">
+              <svg class="chip-ico" viewBox="0 0 18 18" fill="none"><path d="M2.5 11.5 C5 4, 13 14, 15.5 6.5 C13 10.5, 5 7.5, 2.5 11.5 Z" stroke="currentColor" stroke-width="1.3"/></svg>
+              <span>Fita</span>
+            </button>
+            <button type="button" class="chip geom-chip" data-geom="2">
+              <svg class="chip-ico" viewBox="0 0 18 18" fill="none"><path d="M2.5 11 C4 4.5, 14 4.5, 15.5 11 C13 13.2, 5 13.2, 2.5 11 Z" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 10.5 Q9 7.8 12.5 10.5" stroke="currentColor" stroke-width="1.1"/></svg>
+              <span>Membrana</span>
+            </button>
+            <button type="button" class="chip geom-chip" data-geom="3">
+              <svg class="chip-ico" viewBox="0 0 18 18" fill="none"><path d="M9 9 C9 7.5, 10.8 7.5, 11 9 C11.3 11.2, 7.5 12, 6.5 9.8 C5.2 7, 8.8 4.2, 12.2 5.8 C15 7.2, 15.2 11.8, 12 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <span>Espiral</span>
+            </button>
+          </div>
+
+          <div class="field-row">
+            <label for="sel-blend">Segunda Forma</label>
+            <select id="sel-blend" class="atelier-select compact">
+              <option value="0">Forma Pura</option>
+              <option value="1">Fundir: Câmara</option>
+              <option value="2">Fundir: Fita</option>
+              <option value="3">Fundir: Membrana</option>
+              <option value="4">Fundir: Espiral</option>
+            </select>
+          </div>
+
+          <div class="knob-row-2">
+            <div class="knob-slot" data-param="morph" data-label="Quimera" data-min="0" data-max="1" data-default="0" data-unit="%"></div>
+            <div class="knob-slot" data-param="abstraction" data-label="Anomalia" data-min="0" data-max="1" data-default="0.1" data-unit="%"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">MATÉRIA &amp; TIMBRE</span>
+              <h2>Material Acústico</h2>
+            </div>
+          </div>
+          <div id="mat-group" class="chip-list">
+            <button type="button" class="chip mat-chip is-active" data-mat="0">
+              <span class="mat-swatch swatch-wood"></span>
+              <span class="mat-name">Madeira Quente</span>
+              <span class="mat-tag">Caixa</span>
+            </button>
+            <button type="button" class="chip mat-chip" data-mat="1">
+              <span class="mat-swatch swatch-glass"></span>
+              <span class="mat-name">Vidro Oco</span>
+              <span class="mat-tag">Waterphone</span>
+            </button>
+            <button type="button" class="chip mat-chip" data-mat="2">
+              <span class="mat-swatch swatch-bronze"></span>
+              <span class="mat-name">Bronze Ressonante</span>
+              <span class="mat-tag">Gamelan</span>
+            </button>
+            <button type="button" class="chip mat-chip" data-mat="3">
+              <span class="mat-swatch swatch-stone"></span>
+              <span class="mat-name">Pedra Escura</span>
+              <span class="mat-tag">Monólito</span>
+            </button>
+            <button type="button" class="chip mat-chip" data-mat="4">
+              <span class="mat-swatch swatch-amber"></span>
+              <span class="mat-name">Âmbar Suave</span>
+              <span class="mat-tag">Coro</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">PERFORMANCE</span>
+              <h2>Excitação Direta</h2>
+            </div>
+          </div>
+          <div class="exciter-grid">
+            <button id="btn-pluck" type="button" class="pad-btn accent">
+              <svg class="pad-ico" viewBox="0 0 16 16" fill="none"><path d="M2 12 C5 3, 11 13, 14 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Pulso</span>
+            </button>
+            <button id="btn-impulse" type="button" class="pad-btn">
+              <svg class="pad-ico" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.2" fill="currentColor"/><circle cx="8" cy="8" r="5.8" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/></svg>
+              <span>Impulso</span>
+            </button>
+            <button id="btn-breath" type="button" class="pad-btn">
+              <svg class="pad-ico" viewBox="0 0 16 16" fill="none"><path d="M2 6.5 H11 C13 6.5 13 4 11 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2 10 H12.5 C14.2 10 14.2 12.2 12.5 12.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <span>Sopro</span>
+            </button>
+            <button id="btn-loop" type="button" class="pad-btn">
+              <svg class="pad-ico" viewBox="0 0 16 16" fill="none"><path d="M4 6 A4.5 4.5 0 0 1 12.5 7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M12 10 A4.5 4.5 0 0 1 3.5 8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <span>Loop</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">SISTEMA 24-TET</span>
+              <h2>Afinação Microtonal</h2>
+            </div>
+            <button id="btn-pitchlock" type="button" class="mini-btn">Desligado</button>
+          </div>
+          <div class="field-row">
+            <label for="sel-scale">Escala</label>
+            <select id="sel-scale" class="atelier-select compact">
+              <option value="0">Maior Neutro (Rast)</option>
+              <option value="1">Menor Neutro (Bayati)</option>
+              <option value="2">Harmônica Aumentada (Hijaz)</option>
+              <option value="3">Menor 3/4-Tom (Saba)</option>
+              <option value="4">Menor Natural (Nahawand)</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="sel-root">Tônica</label>
+            <select id="sel-root" class="atelier-select compact">
+              <option value="0">C (Dó)</option>
+              <option value="1">C# / Db</option>
+              <option value="2">D (Ré)</option>
+              <option value="3">Eb</option>
+              <option value="4">E (Mi)</option>
+              <option value="5">F (Fá)</option>
+              <option value="6">F# / Gb</option>
+              <option value="7">G (Sol)</option>
+              <option value="8">Ab</option>
+              <option value="9">A (Lá)</option>
+              <option value="10">Bb</option>
+              <option value="11">B (Si)</option>
+            </select>
+          </div>
+        </section>
+      </aside>
+
+      <!-- CENTER ARTISTIC 3D CANVAS + SCULPTING DOCK -->
+      <section class="center-stage">
+        <div class="canvas-frame">
+          <canvas id="body-canvas"></canvas>
+          <div class="canvas-overlay-top">
+            <span id="canvas-caption" class="canvas-caption">Câmara · Madeira Quente · 1.2 × 0.8 × 0.5 m</span>
+            <div class="canvas-tools">
+              <button id="btn-view" type="button" class="mini-btn">Vista: 3D</button>
+              <button id="btn-ab" type="button" class="mini-btn">Slot A</button>
+            </div>
+          </div>
+          <div class="canvas-hint">Clique: excitar · Arraste: esculpir X/Y · Shift+arraste: girar 3D · Scroll: Z</div>
+        </div>
+
+        <div class="sculpt-dock">
+          <div class="dock-group-label">ESCULTURA 3D</div>
+          <div class="knob-slot compact" data-param="dimX" data-label="Dim X" data-min="0.2" data-max="4.0" data-default="1.2" data-unit="m"></div>
+          <div class="knob-slot compact" data-param="dimY" data-label="Dim Y" data-min="0.2" data-max="4.0" data-default="0.8" data-unit="m"></div>
+          <div class="knob-slot compact" data-param="dimZ" data-label="Dim Z" data-min="0.2" data-max="4.0" data-default="0.5" data-unit="m"></div>
+          <div class="dock-divider"></div>
+          <div class="dock-group-label">ENERGIA</div>
+          <div class="knob-slot compact" data-param="bowAmount" data-label="Arco Contínuo" data-min="0" data-max="1" data-default="0" data-unit="%"></div>
+          <div class="knob-slot compact" data-param="exciteGain" data-label="Força" data-min="0.1" data-max="2.0" data-default="1.0" data-unit="%"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT RAIL: RESONANCE, SPACE & MIX -->
+      <aside class="rail">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">IMERSÃO</span>
+              <h2>Campo Espacial</h2>
+            </div>
+          </div>
+          <div class="knob-row-2">
+            <div class="knob-slot hero" data-param="wetMix" data-label="Mistura" data-min="0" data-max="1" data-default="0.72" data-unit="%"></div>
+            <div class="knob-slot hero" data-param="durationSec" data-label="Cauda RT60" data-min="0.2" data-max="6.0" data-default="1.8" data-unit="s"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">FÍSICA MODAL</span>
+              <h2>Núcleo Acústico</h2>
+            </div>
+          </div>
+          <div class="knob-row-2">
+            <div class="knob-slot" data-param="resonance" data-label="Ressonância" data-min="0" data-max="2.0" data-default="1.15" data-unit="%"></div>
+            <div class="knob-slot" data-param="damping" data-label="Amortecimento" data-min="0.05" data-max="0.95" data-default="0.38" data-unit="%"></div>
+          </div>
+          <div class="knob-row-2">
+            <div class="knob-slot" data-param="brightness" data-label="Brilho" data-min="0.10" data-max="1.0" data-default="0.65" data-unit="%"></div>
+            <div class="knob-slot" data-param="outputTrimDb" data-label="Saída" data-min="-12" data-max="6" data-default="0" data-unit="dB"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">BALANÇO</span>
+              <h2>Corpo &amp; Espaço</h2>
+            </div>
+          </div>
+          <div class="knob-row-2">
+            <div class="knob-slot" data-param="bodyGain" data-label="Corpo Modal" data-min="0" data-max="1.8" data-default="1.05" data-unit="%"></div>
+            <div class="knob-slot" data-param="fdnGain" data-label="Câmara Espaço" data-min="0" data-max="1.8" data-default="0.42" data-unit="%"></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="sayr-body-canvas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
